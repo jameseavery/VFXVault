@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VFX Vault</title>
+<meta name="description" content="A reference library for VFX artists: effects from movies and video games, searchable by tag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#0d0d0f;--panel:#17171a;--line:#26262b;--line2:#34343a;--text:#ECE8E1;--mute:#A8A39B;--amber:#F2A33A;--ink:#141210}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 48px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 22px 'Space Grotesk',sans-serif;letter-spacing:.14em}
+.logo b{color:var(--amber);font-weight:700}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--amber)}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--amber);color:var(--ink)!important;border:0;border-radius:8px;padding:10px 20px;min-height:44px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.hero{padding:64px 48px 28px;text-align:center}
+.hero h1{font:700 clamp(34px,6vw,56px)/1.05 'Space Grotesk',sans-serif;margin:0 0 16px}
+.hero p{margin:0 auto 28px;max-width:620px;color:var(--mute);font-size:18px}
+.search{display:flex;max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line2);border-radius:12px}
+.search input{flex:1;min-width:0;background:transparent;border:0;color:var(--text);font:400 17px Inter,sans-serif;padding:16px 20px;min-height:44px;border-radius:12px}
+.search input:focus-visible{outline-offset:-2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 48px 18px}
+.chip{background:#1c1c20;color:var(--text);border:1px solid #2e2e34;border-radius:999px;padding:8px 18px;min-height:44px;font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.count{text-align:center;color:var(--mute);font-size:14px;padding:0 48px 20px;margin:0}
+.grid{column-count:4;column-gap:20px;padding:0 48px 64px}
+@media(max-width:1100px){.grid{column-count:3}}
+@media(max-width:800px){.grid{column-count:2}.top,.hero,.chips,.count,.grid{padding-left:20px;padding-right:20px}}
+@media(max-width:520px){.grid{column-count:1}.nav .hide{display:none}.logo{font-size:18px}}
+.tile{break-inside:avoid;margin:0 0 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.img{position:relative;display:block;overflow:hidden}
+.img iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.play{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;background:rgba(13,13,15,.75);display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--amber)}
+.tile:hover .img.still,.tile:focus-within .img.still{background-size:150% 150%!important;animation:drift 2.5s ease-in-out infinite alternate}
+.tile:hover .play,.tile:focus-within .play{opacity:0}
+.tile:hover .prog,.tile:focus-within .prog{animation:fill 4s linear infinite}
+@keyframes drift{from{background-position:0 0;filter:brightness(1)}to{background-position:100% 100%;filter:brightness(1.3)}}
+@keyframes fill{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){.tile:hover .img.still,.tile:focus-within .img.still,.tile:hover .prog,.tile:focus-within .prog{animation:none}}
+.cap{padding:14px 16px 16px}
+.cap h3{margin:0 0 4px;font-size:16px;font-weight:600;line-height:1.3}
+.cap p{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.badge{display:inline-block;line-height:1.3;border:1px solid #3c5a3c;color:#9fd69f;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.badge.warn{border-color:#6b5a2a;color:#f0c870}
+.empty{max-width:520px;margin:40px auto 80px;padding:0 20px;text-align:center;color:var(--mute)}
+.crumb{padding:24px 48px 0;font-size:14px}.crumb a{color:var(--mute);text-decoration:none}
+.detail{display:grid;grid-template-columns:1fr 380px;gap:40px;padding:20px 48px 40px}
+@media(max-width:900px){.detail{grid-template-columns:1fr}.crumb,.detail,.related{padding-left:20px;padding-right:20px}}
+.player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.noprev{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:rgba(13,13,15,.8);font-size:14px;color:var(--mute)}
+.note{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.side h1{font:700 clamp(28px,4vw,36px)/1.1 'Space Grotesk',sans-serif;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tags .chip{min-height:36px;padding:6px 14px}
+dl{margin:0 0 24px;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+dt{color:var(--mute)}dd{margin:0;text-align:right}
+.report{font-size:13px;color:var(--mute);margin-top:16px}
+.related{padding:8px 48px 64px}.related h2{font:700 24px 'Space Grotesk',sans-serif;margin:0 0 20px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.rgrid .tile{margin:0}
+.page{max-width:620px;margin:0 auto;padding:64px 20px 100px}
+.page h1{font:700 36px 'Space Grotesk',sans-serif;margin:0 0 12px}.page p{color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#" aria-label="VFX Vault home"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><polygon points="45.1,29.9 46.9,32.8 43.7,33.5" fill="#E8590C"></polygon><polygon points="16.6,44.1 18.1,46.5 15.4,47.1" fill="#E8590C"></polygon><polygon points="3.9,12.1 5.9,15.3 2.3,16.1" fill="#E8590C"></polygon><polygon points="30.5,0.5 32.1,3.1 29.2,3.7" fill="#E8590C"></polygon><polygon points="3.2,32.6 4.4,34.5 2.2,35.0" fill="#E8590C"></polygon><polygon points="40.2,23.2 33.8,28.1 37.1,35.2 31.0,33.2 29.2,40.7 23.4,34.7 14.7,40.9 16.4,31.9 5.2,30.1 12.7,23.8 10.0,16.7 16.2,16.0 14.6,10.9 21.2,12.1 25.5,5.9 30.0,14.5 36.3,14.0 33.7,19.0" fill="#E8590C" stroke="#E8590C" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="36.7,24.7 33.0,27.1 32.8,32.5 26.8,33.3 25.1,37.1 20.1,33.2 14.7,32.0 15.5,26.1 10.3,24.4 15.0,21.4 13.2,16.0 21.1,15.0 25.5,11.8 28.2,15.5 33.3,15.2 33.7,21.2" fill="#F2A33A" stroke="#F2A33A" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="35.2,24.0 32.8,29.9 29.8,34.8 24.0,34.7 18.5,34.1 15.3,29.6 13.6,24.0 15.2,18.0 18.8,14.8 24.0,11.8 29.1,14.4 33.8,17.9" fill="#FFD27A"></polygon><path d="M19.5 17L31 24L19.5 31Z" fill="#141210" stroke="#141210" stroke-width="1.5" stroke-linejoin="round"></path></svg><span>VFX <b>VAULT</b></span></a>
+<nav class="nav"><a class="hide" href="#">Browse</a><a class="cta" href="#submit">Submit a reference</a></nav></header>
+<main id="app"></main>
+<script src="references.js"></script>
+<script>
+(function(){
+var REFS=(window.REFERENCES||[]).filter(function(r){return r.status!=="broken"});
+var SITE=window.SITE||{};
+var app=document.getElementById("app");
+var state={q:"",type:"All",tags:[]};
+var PLAY='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="#ECE8E1"/></svg>';
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:"#"}
+function okEmbed(u){return /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/)/.test(u||"")}
+function bg(r){return r.thumb&&/^https:\/\//.test(r.thumb)?'url("'+encodeURI(r.thumb)+'") center/cover':(r.look||"#1c1c20")}
+function when(d){var x=new Date(d);return isNaN(x)?"":x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function badge(r){return r.status==="review"?'<span class="badge warn">Link under review</span>':'<span class="badge">Link verified</span>'}
+function tile(r,h){
+  var thumb=r.thumb&&/^https:\/\//.test(r.thumb);
+  var st="background:"+esc(bg(r))+";"+(thumb?"aspect-ratio:16/9":"height:"+(h||r.h||240)+"px");
+  return '<article class="tile"><a class="img'+(thumb?"":" still")+'" href="#ref/'+encodeURIComponent(r.id)+'" style="'+st+'" aria-label="Open '+esc(r.title)+'"'+(okEmbed(r.embed)?' data-embed="'+esc(r.embed)+'"':"")+'><span class="play" aria-hidden="true">'+PLAY+'</span><span class="prog"></span></a><div class="cap"><h3>'+esc(r.title)+'</h3><p>'+esc((r.tags||[]).join(" · "))+'</p><div class="meta"><span>'+esc(r.type)+(r.mediaTitle?" · "+esc(r.mediaTitle):"")+'</span>'+badge(r)+'</div></div></article>';
+}
+function bindPreview(root){
+  root.querySelectorAll(".img[data-embed]").forEach(function(a){
+    var t=null;
+    function on(){t=setTimeout(function(){
+      var u=a.dataset.embed+(a.dataset.embed.indexOf("?")>-1?"&":"?")+"autoplay=1&mute=1&controls=0&playsinline=1";
+      var f=document.createElement("iframe");f.src=u;f.title="";f.setAttribute("aria-hidden","true");f.tabIndex=-1;a.appendChild(f)},350)}
+    function off(){clearTimeout(t);var f=a.querySelector("iframe");if(f)f.remove()}
+    a.addEventListener("mouseenter",on);a.addEventListener("mouseleave",off);
+  });
+}
+function hit(r){
+  var q=state.q.trim().toLowerCase();
+  if(state.type!=="All"&&r.type!==state.type)return false;
+  for(var i=0;i<state.tags.length;i++)if((r.tags||[]).indexOf(state.tags[i])<0)return false;
+  if(!q)return true;
+  return [r.title,r.mediaTitle,r.studio,(r.tags||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>-1;
+}
+function topTags(){
+  var c={};REFS.forEach(function(r){(r.tags||[]).forEach(function(t){c[t]=(c[t]||0)+1})});
+  return Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b)}).slice(0,14);
+}
+function home(){
+  document.title="VFX Vault";
+  app.innerHTML='<section class="hero"><h1 id="h" tabindex="-1">Every effect, one search away.</h1><p>The reference library for VFX artists. Browse effects from movies and video games, searchable by tag, technique and phenomenon.</p><div class="search" role="search"><label for="q" style="position:absolute;left:-9999px">Search references</label><input id="q" type="search" placeholder="Try: fire, magic spell, building collapse…" autocomplete="off"></div></section><div class="chips" id="types"></div><div class="chips" id="tags"></div><p class="count" id="count" aria-live="polite"></p><div id="grid"></div>';
+  var q=document.getElementById("q");q.value=state.q;
+  q.addEventListener("input",function(){state.q=q.value;update()});
+  update();
+}
+function chip(label,on,attr){return '<button class="chip" aria-pressed="'+on+'" '+attr+'>'+esc(label)+'</button>'}
+function update(){
+  var types=[["All","Movies & Games"],["Movie","Movies"],["Game","Games"]];
+  document.getElementById("types").innerHTML=types.map(function(t){return chip(t[1],state.type===t[0],'data-type="'+t[0]+'"')}).join("");
+  document.getElementById("tags").innerHTML=chip("All effects",state.tags.length===0,'data-all="1"')+topTags().map(function(t){return chip(t,state.tags.indexOf(t)>-1,'data-tag="'+esc(t)+'"')}).join("");
+  var list=REFS.filter(hit);
+  document.getElementById("count").textContent=list.length+(list.length===1?" reference":" references");
+  var g=document.getElementById("grid");
+  if(!list.length){g.className="empty";g.innerHTML="<p>No references match. Try fewer tags or a different word.</p>"}
+  else{g.className="grid";g.innerHTML=list.map(function(r){return tile(r)}).join("");bindPreview(g)}
+  document.getElementById("types").onclick=function(e){var b=e.target.closest("[data-type]");if(b){state.type=b.dataset.type;update()}};
+  document.getElementById("tags").onclick=function(e){
+    var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.all){state.tags=[]}else if(b.dataset.tag){var i=state.tags.indexOf(b.dataset.tag);i>-1?state.tags.splice(i,1):state.tags.push(b.dataset.tag)}
+    update();
+  };
+}
+function ref(id){
+  var r=REFS.filter(function(x){return x.id===id})[0];
+  if(!r){app.innerHTML='<div class="page"><h1 id="h" tabindex="-1">Reference not found</h1><p>It may have been removed. <a href="#">Back to all references</a></p></div>';return}
+  document.title=r.title+" – VFX Vault";
+  var player=okEmbed(r.embed)?'<iframe src="'+esc(r.embed)+'" title="'+esc(r.title)+'" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>':'<div style="position:absolute;inset:0;background:'+esc(bg(r))+'"></div><div class="noprev">No inline preview for this one. Watch it at the source.</div>';
+  var rows=[["Type",r.type],["Title",r.mediaTitle],["Year",r.year],["VFX studio",r.studio]].filter(function(x){return x[1]}).map(function(x){return "<div><dt>"+x[0]+"</dt><dd>"+esc(x[1])+"</dd></div>"}).join("");
+  var rel=REFS.filter(function(x){return x.id!==r.id}).map(function(x){return{x:x,n:(x.tags||[]).filter(function(t){return(r.tags||[]).indexOf(t)>-1}).length}}).filter(function(o){return o.n>0}).sort(function(a,b){return b.n-a.n}).slice(0,4);
+  app.innerHTML='<div class="crumb"><a href="#">← Back to results</a></div><section class="detail"><div><div class="player">'+player+'</div><p class="note">Previews play from the source\'s own video player. VFX Vault only links to it.</p></div><aside class="side"><h1 id="h" tabindex="-1">'+esc(r.title)+'</h1><div class="tags">'+(r.tags||[]).map(function(t){return '<button class="chip" aria-pressed="false" data-tag="'+esc(t)+'">'+esc(t)+'</button>'}).join("")+'</div><dl>'+rows+'</dl><a class="cta" href="'+esc(safeUrl(r.url))+'" target="_blank" rel="noopener noreferrer">Visit source (opens in a new tab)</a><p class="report">'+badge(r)+' '+(r.lastChecked?"Last checked "+esc(when(r.lastChecked))+". ":"")+(SITE.reportUrl?'<a href="'+esc(safeUrl(SITE.reportUrl))+'">Report a broken link</a>':"")+'</p></aside></section>'+(rel.length?'<section class="related"><h2>More like this</h2><div class="rgrid">'+rel.map(function(o){return tile(o.x,170)}).join("")+'</div></section>':"");
+  bindPreview(app);
+  app.querySelector(".tags").onclick=function(e){var b=e.target.closest("[data-tag]");if(b){state.tags=[b.dataset.tag];state.q="";state.type="All";location.hash=""}};
+}
+function submit(){
+  document.title="Submit a reference – VFX Vault";
+  app.innerHTML='<div class="page"><h1 id="h" tabindex="-1">Submissions open soon</h1><p>Sharing your own references is coming. For now you can browse and search the library.</p><p><a href="#">Back to all references</a></p></div>';
+}
+function route(){
+  var h=location.hash,m=h.match(/^#ref\/(.+)$/);
+  if(m)ref(decodeURIComponent(m[1]));else if(h==="#submit")submit();else home();
+  window.scrollTo(0,0);
+  var f=document.getElementById("h");if(f&&h)f.focus({preventScroll:true});
+}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
