@@ -20,8 +20,8 @@ window.REFERENCES=[
    "Fire",
    "Stylised"
   ],
-  "url": "https://www.youtube.com/watch?v=ptynDz-OLvI",
-  "embed": "https://www.youtube.com/watch?v=ptynDz-OLvI",
+  "url": "https://www.youtube-nocookie.com/embed/ptynDz-OLvI",
+  "embed": "https://www.youtube-nocookie.com/embed/ptynDz-OLvI",
   "start": 83,
   "end": 91,
   "look": "radial-gradient(circle at 50% 85%,#ffb02e,#c2410c 35%,#1a0a04 75%)",
