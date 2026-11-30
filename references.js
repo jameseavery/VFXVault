@@ -11,19 +11,19 @@ window.SITE={reportUrl:""}; // optional: a link where visitors can report a brok
 window.REFERENCES=[
  {
   "id": "sample-1",
-  "title": "Stylised fire burst",
+  "title": "Big Bonfire",
   "type": "Game",
-  "mediaTitle": "[Title]",
-  "year": "199999",
-  "studio": "ABCD",
+  "mediaTitle": "Big Bonfire",
+  "year": "",
+  "studio": "",
   "tags": [
    "Fire",
-   "Stylised"
+   "Bonfire"
   ],
-  "url": "https://www.youtube-nocookie.com/embed/ptynDz-OLvI",
-  "embed": "https://www.youtube-nocookie.com/embed/ptynDz-OLvI",
-  "start": 83,
-  "end": 91,
+  "url": "https://www.youtube-nocookie.com/embed/tcq-VR3dWSw",
+  "embed": "https://www.youtube-nocookie.com/embed/tcq-VR3dWSw",
+  "start": 0,
+  "end": 15,
   "look": "radial-gradient(circle at 50% 85%,#ffb02e,#c2410c 35%,#1a0a04 75%)",
   "h": 260,
   "status": "verified",
