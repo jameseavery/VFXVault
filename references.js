@@ -18,7 +18,7 @@ window.REFERENCES=[
    "Fire",
    "Stylised"
   ],
-  "url": "https://example.com/sample-1",
+  "url": "https://www.youtube.com/watch?v=S6wW71Z6iu0",
   "embed": "",
   "look": "radial-gradient(circle at 50% 85%,#ffb02e,#c2410c 35%,#1a0a04 75%)",
   "h": 260,
